@@ -1,0 +1,36 @@
+name: App Android
+on:
+  push:
+    tags: ['app-v*']
+permissions:
+  contents: read
+jobs:
+  costruisci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Costruisce e firma
+        env:
+          KS_BASE64: ${{ secrets.KS_BASE64 }}
+          KS_PASS: ${{ secrets.KS_PASS }}
+        run: |
+          export KS_FILE="$RUNNER_TEMP/firma.p12"
+          echo "$KS_BASE64" | base64 -d > "$KS_FILE"
+          V="${GITHUB_REF_NAME#app-v}"
+          android/build.sh "$V" "1.$V"
+          rm "$KS_FILE"
+      - uses: actions/upload-artifact@v4
+        with: {name: apk, path: android/build/principesse.apk}
+  prova:
+    needs: costruisci
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: apk}
+      - run: sudo chmod 666 /dev/kvm
+      - run: android/prova.sh "$PWD/principesse.apk" "$PWD/schermate"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: schermate, path: schermate}

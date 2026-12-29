@@ -1,0 +1,5 @@
+<resources>
+<string name="nome">Principesse</string>
+<color name="rosa">#f884b0</color>
+<style name="Tema" parent="@android:style/Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/rosa</item><item name="android:statusBarColor">@color/rosa</item><item name="android:navigationBarColor">@color/rosa</item></style>
+</resources>

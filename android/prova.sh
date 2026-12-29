@@ -1,0 +1,37 @@
+#!/bin/bash
+# Prova l'app in un tablet simulato in modalita' aereo e scatta le schermate.
+set -euxo pipefail
+APK=$1; OUT=$2; mkdir -p "$OUT"
+S="$ANDROID_HOME/cmdline-tools/latest/bin"; IMG="system-images;android-34;google_apis;x86_64"
+"$S/sdkmanager" --install "$IMG" emulator platform-tools >/dev/null
+echo no | "$S/avdmanager" create avd -n t -k "$IMG" -d pixel_c --force
+"$ANDROID_HOME/emulator/emulator" -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 >"$OUT/emulatore.log" 2>&1 &
+A="$ANDROID_HOME/platform-tools/adb"
+timeout 240 "$A" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+"$A" shell cmd connectivity airplane-mode enable
+"$A" shell settings put secure immersive_mode_confirmations confirmed
+"$A" install "$APK"
+"$A" logcat -c
+"$A" shell am start -W -n it.album.principesse/.MainActivity
+sleep 15
+"$A" exec-out screencap -p >"$OUT/1-aperta.png"
+read -r W H < <("$A" shell wm size | tail -1 | sed 's/.*: //;s/x/ /' | tr -d '\r')
+R=$("$A" shell dumpsys window displays | grep -oE 'cur=[0-9]+x[0-9]+' | head -1 | cut -d= -f2); W=${R%x*}; H=${R#*x}
+echo "Schermo $W x $H"
+"$A" shell input swipe $((W*40/100)) $((H*45/100)) $((W*58/100)) $((H*50/100)) 600
+sleep 3; "$A" exec-out screencap -p >"$OUT/2-colorata.png"
+# chiude e riapre: il disegno deve esserci ancora
+"$A" shell am force-stop it.album.principesse
+"$A" shell am start -W -n it.album.principesse/.MainActivity
+sleep 8; "$A" exec-out screencap -p >"$OUT/3-riaperta.png"
+# macchina fotografica: quarto pulsante in alto (coordinate ricavate dalla pagina)
+"$A" shell uiautomator dump /sdcard/u.xml >/dev/null || true
+"$A" shell cat /sdcard/u.xml >"$OUT/ui.xml" || true
+B=$(grep -oE '(text|content-desc)="Salva il disegno"[^>]*bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' "$OUT/ui.xml" | grep -oE '[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+' | head -1 | tr ',][' '   ')
+read -r a b c d <<<"$B"
+"$A" shell input tap $(((a+c)/2)) $(((b+d)/2))
+sleep 3; "$A" exec-out screencap -p >"$OUT/4-salvata.png"
+"$A" shell ls -l /sdcard/Pictures/Principesse | tee "$OUT/galleria.txt"
+grep -q '\.png' "$OUT/galleria.txt"
+"$A" logcat -d >"$OUT/log.txt"
+! grep -E 'FATAL EXCEPTION|chromium.*Uncaught' "$OUT/log.txt"
