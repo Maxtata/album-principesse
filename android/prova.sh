@@ -2,10 +2,12 @@
 # Prova l'app in un tablet simulato in modalita' aereo e scatta le schermate.
 set -euxo pipefail
 APK=$1; OUT=$2; mkdir -p "$OUT"
+export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
 S="$ANDROID_HOME/cmdline-tools/latest/bin"; IMG="system-images;android-34;google_apis;x86_64"
 "$S/sdkmanager" --install "$IMG" emulator platform-tools >/dev/null
 echo no | "$S/avdmanager" create avd -n t -k "$IMG" -d pixel_c --force
 "$ANDROID_HOME/emulator/emulator" -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 >"$OUT/emulatore.log" 2>&1 &
+sleep 8; kill -0 $! || { cat "$OUT/emulatore.log"; exit 1; }
 A="$ANDROID_HOME/platform-tools/adb"
 timeout 240 "$A" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
 "$A" shell cmd connectivity airplane-mode enable
