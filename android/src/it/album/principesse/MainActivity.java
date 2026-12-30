@@ -128,6 +128,11 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        // Dentro un gioco torna alla schermata iniziale; da li' chiede conferma e poi esce.
+        web.evaluateJavascript("!!(window.indietro&&indietro())", r -> { if (!"true".equals(r)) esci(); });
+    }
+
+    private void esci() {
         long ora = System.currentTimeMillis();
         if (ora - indietro < 2500) {
             moveTaskToBack(true);

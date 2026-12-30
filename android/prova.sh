@@ -13,10 +13,26 @@ timeout 240 "$A" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" 
 "$A" shell cmd connectivity airplane-mode enable
 "$A" shell settings put secure immersive_mode_confirmations confirmed
 "$A" install "$APK"
+# tocca il pulsante della pagina con quel nome
+tocca() {
+  "$A" shell uiautomator dump /sdcard/u.xml >/dev/null
+  "$A" shell cat /sdcard/u.xml >"$OUT/ui.xml"
+  local B; B=$(grep -oE "(text|content-desc)=\"$1\"[^>]*bounds=\"\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]\"" "$OUT/ui.xml" | grep -oE '[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+' | head -1 | tr ',][' '   ')
+  local a b c d; read -r a b c d <<<"$B"
+  "$A" shell input tap $(((a+c)/2)) $(((b+d)/2)); sleep 3
+}
+foto() { "$A" exec-out screencap -p >"$OUT/$1.png"; }
 "$A" logcat -c
 "$A" shell am start -W -n it.album.principesse/.MainActivity
 sleep 15
-"$A" exec-out screencap -p >"$OUT/1-aperta.png"
+foto 0-giochi
+tocca "Vesti la principessa"; tocca "Abito arcobaleno"; foto 5-vesti
+"$A" shell input keyevent 4; sleep 2
+tocca "Memory"; tocca "Carta coperta"; foto 6-memory
+"$A" shell input keyevent 4; sleep 2
+tocca "Scoppia le bolle"; foto 7-bolle
+"$A" shell input keyevent 4; sleep 2
+tocca "Colora"; foto 1-aperta
 read -r W H < <("$A" shell wm size | tail -1 | sed 's/.*: //;s/x/ /' | tr -d '\r')
 R=$("$A" shell dumpsys window displays | grep -oE 'cur=[0-9]+x[0-9]+' | head -1 | cut -d= -f2); W=${R%x*}; H=${R#*x}
 echo "Schermo $W x $H"
@@ -25,14 +41,9 @@ sleep 3; "$A" exec-out screencap -p >"$OUT/2-colorata.png"
 # chiude e riapre: il disegno deve esserci ancora
 "$A" shell am force-stop it.album.principesse
 "$A" shell am start -W -n it.album.principesse/.MainActivity
-sleep 8; "$A" exec-out screencap -p >"$OUT/3-riaperta.png"
-# macchina fotografica: quarto pulsante in alto (coordinate ricavate dalla pagina)
-"$A" shell uiautomator dump /sdcard/u.xml >/dev/null || true
-"$A" shell cat /sdcard/u.xml >"$OUT/ui.xml" || true
-B=$(grep -oE '(text|content-desc)="Salva il disegno"[^>]*bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' "$OUT/ui.xml" | grep -oE '[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+' | head -1 | tr ',][' '   ')
-read -r a b c d <<<"$B"
-"$A" shell input tap $(((a+c)/2)) $(((b+d)/2))
-sleep 3; "$A" exec-out screencap -p >"$OUT/4-salvata.png"
+sleep 8; tocca "Colora"; foto 3-riaperta
+# macchina fotografica
+tocca "Salva il disegno"; foto 4-salvata
 "$A" shell ls -l /sdcard/Pictures/Principesse | tee "$OUT/galleria.txt"
 grep -q '\.png' "$OUT/galleria.txt"
 "$A" logcat -d >"$OUT/log.txt"
