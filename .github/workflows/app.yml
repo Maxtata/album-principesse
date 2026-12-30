@@ -23,6 +23,9 @@ jobs:
         with: {name: apk, path: android/build/principesse.apk}
   prova:
     needs: costruisci
+    strategy:
+      fail-fast: false
+      matrix: {parte: [giochi, album]}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -30,7 +33,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: apk}
       - run: sudo chmod 666 /dev/kvm
-      - run: android/prova.sh "$PWD/principesse.apk" "$PWD/schermate"
+      - run: android/prova.sh "$PWD/principesse.apk" "$PWD/schermate" ${{ matrix.parte }}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: schermate, path: schermate}
+        with: {name: "schermate-${{ matrix.parte }}", path: schermate}
