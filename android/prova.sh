@@ -48,10 +48,24 @@ R=$("$A" shell dumpsys window displays | grep -oE 'cur=[0-9]+x[0-9]+' | head -1 
 echo "Schermo $W x $H"
 "$A" shell input swipe $((W*40/100)) $((H*45/100)) $((W*58/100)) $((H*50/100)) 600
 sleep 3; "$A" exec-out screencap -p >"$OUT/2-colorata.png"
-# chiude e riapre: il disegno deve esserci ancora
-"$A" shell am force-stop it.album.principesse
-"$A" shell am start -W -n it.album.principesse/.MainActivity
-foto 0-giochi; tocca "Colora"; foto 3-riaperta
+# conta i punti colorati di rosa sul foglio (esclusi i pulsanti ai lati)
+rosa() { python3 - "$OUT/$1.png" <<'E'
+import sys
+from PIL import Image
+m=Image.open(sys.argv[1]).convert('RGB'); w,h=m.size
+m=m.crop((int(w*.17),int(h*.17),int(w*.79),int(h*.82)))
+print(sum(n for n,(r,g,b) in m.getcolors(1<<24) if r>240 and 40<g<90 and 110<b<160))
+E
+}
+FATTO=$(rosa 2-colorata); [ "$FATTO" -gt 500 ]
+# chiude e riapre tre volte: il disegno deve esserci ancora
+for n in 1 2 3; do
+  "$A" shell am force-stop it.album.principesse
+  "$A" shell am start -W -n it.album.principesse/.MainActivity
+  tocca "Colora"; foto "3-riaperta-$n"
+  LETTO=$(rosa "3-riaperta-$n"); echo "Riapertura $n: $LETTO punti su $FATTO"
+  [ "$LETTO" -gt $((FATTO*9/10)) ]
+done
 # macchina fotografica
 tocca "Salva il disegno"; foto 4-salvata
 "$A" shell ls -l /sdcard/Pictures/Principesse | tee "$OUT/galleria.txt"

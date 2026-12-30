@@ -33,6 +33,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: apk}
       - run: sudo chmod 666 /dev/kvm
+      - run: python3 -c 'import PIL' || pip install --break-system-packages pillow
       - run: android/prova.sh "$PWD/principesse.apk" "$PWD/schermate" ${{ matrix.parte }}
       - uses: actions/upload-artifact@v4
         if: always()

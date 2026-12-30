@@ -293,14 +293,14 @@ const COL=['#ff3d8b','#e8252f','#ff8a1f','#ffd21f','#4fbf3a','#19b8b0','#4db8ff'
 const NAMES=['Rosa','Rosso','Arancione','Giallo','Verde','Turchese','Azzurro','Blu','Viola','Pelle','Marrone','Nero'];
 const S={tool:'penna',col:COL[0],size:1,stamp:'cuore',page:'cenerentola',mute:false};
 const paint=$('paint'),px=paint.getContext('2d',{willReadFrequently:true}),lx=$('line').getContext('2d',{willReadFrequently:true});
-let wall=new Uint8Array(W*H),undo=[],turn=0;
+let wall=new Uint8Array(W*H),undo=[],turn=0,pronta=false;
 /* ---------- memoria sul dispositivo ---------- */
 let db=null;
-const opened=new Promise(r=>{try{const q=indexedDB.open('album-principesse',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>{db=q.result;r()};q.onerror=()=>r()}catch{r()}setTimeout(r,1500)});
+const opened=new Promise(r=>{try{const q=indexedDB.open('album-principesse',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>{db=q.result;r()};q.onerror=()=>r()}catch{r()}setTimeout(r,15000)});
 const load=async id=>{await opened;if(!db)return null;return new Promise(r=>{try{const q=db.transaction('p').objectStore('p').get(id);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)}catch{r(null)}})};
 const MEM={};
 const keep=()=>{const id=S.page;const m=canvas();m.getContext('2d').drawImage(paint,0,0);if(db)for(const k in MEM)delete MEM[k];MEM[id]=m;check();
- paint.toBlob(b=>{try{db?.transaction('p','readwrite').objectStore('p').put(b,id)}catch{}})};
+ paint.toBlob(b=>{try{db?.transaction('p','readwrite',{durability:'strict'}).objectStore('p').put(b,id)}catch{}})};
 const saved=async id=>{if(MEM[id])return MEM[id];const b=await load(id);if(!b)return null;try{const im=await createImageBitmap(b);const m=canvas();m.getContext('2d').drawImage(im,0,0);im.close();return m}catch{return null}};
 /* ---------- suoni ---------- */
 let ac;
@@ -381,7 +381,7 @@ const snap=()=>{undo.push(px.getImageData(0,0,W,H));if(undo.length>12)undo.shift
 /* ---------- tocco ---------- */
 const act=new Map(),paper=$('paper');
 const pos=e=>{const r=paper.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
-paper.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();try{paper.setPointerCapture(e.pointerId)}catch{}
+paper.addEventListener('pointerdown',e=>{if(e.button||!pronta)return;e.preventDefault();try{paper.setPointerCapture(e.pointerId)}catch{}
  const[x,y]=pos(e);if(!act.size)snap();
  if(S.tool==='secchio'){const m=region(x,y);if(m){const g=m.getContext('2d');g.globalCompositeOperation='source-in';g.fillStyle=S.col;g.fillRect(0,0,W,H);px.drawImage(m,0,0);ding(523,784)}else undo.pop();keep();return}
  const free=S.page==='bianco'||S.tool==='gomma'||S.tool==='timbri';
@@ -390,10 +390,10 @@ paper.addEventListener('pointermove',e=>{const s=act.get(e.pointerId);if(!s)retu
 for(const n of['pointerup','pointercancel'])paper.addEventListener(n,e=>{if(act.delete(e.pointerId)&&!act.size)keep()});
 document.addEventListener('contextmenu',e=>{if(e.target.id!=='shot-img')e.preventDefault()});
 /* ---------- pagine ---------- */
-const open=async id=>{const t=++turn;const[l,s]=await Promise.all([lineArt(id),saved(id)]);if(t!==turn)return;
+const open=async id=>{const t=++turn;pronta=false;const[l,s]=await Promise.all([lineArt(id),saved(id)]);if(t!==turn)return;
  S.page=id;undo=[];act.clear();px.clearRect(0,0,W,H);if(s)px.drawImage(s,0,0);lx.clearRect(0,0,W,H);lx.drawImage(l,0,0);
  const a=lx.getImageData(0,0,W,H).data;for(let i=0;i<wall.length;i++)wall[i]=a[i*4+3]>110?1:0;
- l.width=0;$('prog').hidden=id==='bianco';label();doneN=count();cheered=true;cheered=bar();
+ l.width=0;$('prog').hidden=id==='bianco';label();doneN=count();cheered=true;cheered=bar();pronta=true;
  try{localStorage.setItem('album-pagina',id)}catch{}};
 const book=async()=>{$('pages').innerHTML=IDS.map(i=>`<button id="p-${i}" data-p="${i}" aria-current="${i===S.page}"><canvas width="400" height="300"></canvas>${ART[i][0]}${i==='bianco'?'':`<b>${IDS.indexOf(i)+1}</b>`}${WON[i]?`<i>${ic(CROWN)}</i>`:''}</button>`).join('');$('book').hidden=false;
  for(const i of IDS){const g=$('p-'+i).firstChild.getContext('2d');g.imageSmoothingQuality='high';const s=await saved(i);if(s)g.drawImage(s,0,0,400,300);g.drawImage(await thumb(i),0,0)}};
@@ -436,7 +436,7 @@ $('w-next').onclick=()=>{$('win').hidden=true;ding(523,659,784);const n=IDS.leng
 let dl=null;
 const DO={libro:book,casa(){ding(659,523);vai('casa')},
  indietro(){const u=undo.pop();if(u){px.putImageData(u,0,0);keep();ding(587,440)}},
- pulisci(){snap();px.clearRect(0,0,W,H);cheered=false;keep();ding(392,330,262)},
+ pulisci(){if(!pronta)return;snap();px.clearRect(0,0,W,H);cheered=false;keep();ding(392,330,262)},
  suono(){S.mute=!S.mute;ding(659);ui()},
  salva(){const o=canvas(),g=o.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);g.drawImage(paint,0,0);g.drawImage($('line'),0,0);esporta(o,`principessa-${S.page}.png`)}};
 const esporta=(o,name)=>{
