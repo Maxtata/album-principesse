@@ -28,7 +28,7 @@ tocca() {
   read -r a b c d <<<"$B"
   "$A" shell input tap $(((a+c)/2)) $(((b+d)/2)); sleep 3
 }
-controlla() { "$A" logcat -d >"$OUT/log.txt"; ! grep -E 'FATAL EXCEPTION|chromium.*Uncaught' "$OUT/log.txt"; }
+controlla() { "$A" logcat -d >"$OUT/log.txt"; ! grep -E 'Process: it.album.principesse|chromium.*Uncaught' "$OUT/log.txt"; }
 foto() { "$A" exec-out screencap -p >"$OUT/$1.png"; }
 "$A" logcat -c
 if [ "$PARTE" = icona ]; then
@@ -48,7 +48,19 @@ tocca "Vesti la principessa"; tocca "Principessa fata"; tocca "Abiti"; tocca "Ab
 tocca "Memory"; tocca "Carta coperta"; foto 6-memory
 "$A" shell input keyevent 4; sleep 2
 tocca "Corri al castello"; foto 7-castello
-"$A" shell input swipe $((W*25/100)) $((H*25/100)) $((W*25/100)) $((H*75/100)) 1500; "$A" shell input swipe $((W*25/100)) $((H*30/100)) $((W*42/100)) $((H*30/100)) 1500; sleep 2; foto 7-castello-dopo
+# la principessa deve seguire il dito: una delle due strade parte sempre dalla sua casella
+"$A" shell input swipe $((W*25/100)) $((H*30/100)) $((W*25/100)) $((H*53/100)) 1200; sleep 2; foto 7-castello-giu
+"$A" shell input swipe $((W*25/100)) $((H*30/100)) $((W*42/100)) $((H*30/100)) 1200; sleep 2; foto 7-castello-destra
+python3 - "$OUT" <<'E'
+import sys
+from PIL import Image,ImageChops
+def capelli(n):
+    m=Image.open(f'{sys.argv[1]}/{n}.png').convert('RGB'); w,h=m.size
+    m=m.crop((int(w*.19),int(h*.1),int(w*.31),int(h*.3)))
+    return sum(k for k,(r,g,b) in m.getcolors(1<<24) if abs(r-138)<12 and abs(g-82)<12 and abs(b-48)<12)
+v=[capelli(n) for n in('7-castello','7-castello-giu','7-castello-destra')]; print('Capelli nella casella di partenza:',v)
+assert v[0]>500 and min(v[1:])<v[0]/10
+E
 "$A" shell input keyevent 4; sleep 2; foto 8-ritorno
 tocca "Colora"
 controlla; exit

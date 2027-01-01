@@ -75,7 +75,7 @@ button svg{width:76%;height:76%;max-width:58px;display:block;pointer-events:none
 #porte{display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:30px 26px;width:100%;max-width:1050px;margin:auto;height:100%;max-height:800px}
 #porte button{border-radius:28px;background:var(--b);box-shadow:0 0 0 6px #fff5f9,0 12px 0 4px #d95a8b;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;color:var(--ink);font-size:clamp(17px,3.4vh,28px);line-height:1.1}
 #porte button:active{transform:translateY(5px)}
-#porte button svg{padding:8px 8px 0}
+#porte button svg{padding:8px 8px 0;min-height:0}
 #porte span{background:#fff5f9;padding:7px 6px 8px}
 #g-vesti .corpo{display:grid;gap:14px;grid-template:"armadio scena cose" minmax(0,1fr)/84px minmax(0,1fr) clamp(180px,27vw,300px)}
 #armadio{grid-area:armadio;display:grid;gap:10px;align-content:center;grid-auto-rows:minmax(0,84px)}
@@ -124,7 +124,7 @@ button svg{width:76%;height:76%;max-width:58px;display:block;pointer-events:none
 #g-vesti .corpo{grid-template-columns:116px minmax(0,1fr) clamp(180px,34vw,300px)}#armadio{grid-template-columns:1fr 1fr}
 #gpic svg{height:32vh}#carte{gap:8px}}
 @media(prefers-reduced-motion:reduce){#carte button{transition:none}#carte .presa,#gcarta,#stelle i.si,#lei.ferma>g,#prato .manca{animation:none}#lei{transition:none}}
-@supports not (aspect-ratio:1){#tools button{height:clamp(50px,11vh,84px)}#cols button{height:clamp(40px,8vh,58px)}}
+@supports not (aspect-ratio:1){.barra>*+*,#act>*+*,#opt>*+*,#stelle>*+*,#quante>*+*,#gcarta div+div>*+*{margin-left:10px}#tools button{height:clamp(50px,11vh,84px)}#cols button{height:clamp(40px,8vh,58px)}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icona-192.png">
