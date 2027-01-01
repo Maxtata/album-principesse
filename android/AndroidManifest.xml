@@ -2,8 +2,8 @@
 <!-- Nessun permesso INTERNET: l'app non puo' collegarsi alla rete. -->
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28"/>
 <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
-<application android:label="@string/nome" android:icon="@mipmap/icona" android:theme="@style/Tema" android:allowBackup="false">
-<activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:resizeableActivity="true"
+<application android:label="@string/nome" android:icon="@mipmap/icona_app" android:roundIcon="@mipmap/icona_app" android:theme="@style/Tema" android:allowBackup="false">
+<activity android:name=".MainActivity" android:icon="@mipmap/icona_app" android:roundIcon="@mipmap/icona_app" android:label="@string/nome" android:exported="true" android:launchMode="singleTask" android:resizeableActivity="true"
  android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density">
 <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
 </activity></application></manifest>

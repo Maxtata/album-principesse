@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Album delle principesse</title>
-<meta name="claude:search" content="Giochi per bambini piccoli a tema principesse delle fiabe: album da colorare con quindici disegni, vesti la principessa con abiti, corone e magie, memory con carte illustrate, scoppia le bolle per liberare i pesciolini contando fino a dieci. Schermata iniziale con quattro grandi figure, musica, voce e coriandoli. Coloring book, dress up, memory game, bubble pop.">
+<meta name="claude:search" content="Giochi per bambini piccoli a tema principesse delle fiabe: album da colorare con quindici disegni, vesti la principessa con abiti, corone e magie, memory con carte illustrate, corri al castello seguendo il sentiero e raccogliendo le stelle. Schermata iniziale con quattro grandi figure, musica, voce e coriandoli. Coloring book, dress up, memory game, maze.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--ink:#4a1942;--c:#ff3d8b}
@@ -96,19 +96,15 @@ button svg{width:76%;height:76%;max-width:58px;display:block;pointer-events:none
 #carte .presa .faccia{background:#fff6cf;box-shadow:inset 0 0 0 7px #4fbf3a,0 6px 0 #d95a8b}
 #carte .presa{animation:salto .5s}
 @keyframes salto{50%{transform:rotateY(180deg) scale(1.12)}}
-#g-bolle{background:linear-gradient(#a9ecff,#37b3e2 55%,#1f7fc0)}
-#g-bolle .tasto{box-shadow:0 5px 0 #1d6fa8}
-#mare{position:absolute;inset:0;overflow:hidden;touch-action:none}
-#mare>svg{position:absolute;bottom:0;left:0;height:auto}
-#g-bolle .barra{position:relative;z-index:1;pointer-events:none}#g-bolle .barra button{pointer-events:auto}
-#liberi{flex:1;display:flex;justify-content:center;gap:4px;max-width:720px;margin:auto}
-#liberi i{flex:0 1 60px;height:44px;opacity:.35;filter:brightness(0) invert(1)}
-#liberi i.si{opacity:1;filter:none;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
-.bolla{position:absolute;left:0;top:0;will-change:transform}
-.bolla .aria{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 9%,#ffffff55 10% 30%,#ffffff26 60%,#ffffff70);border:4px solid #ffffffd9}
-.bolla .chi{position:absolute;inset:18%}
-.bolla.pop .aria{transform:scale(1.5);opacity:0;transition:transform .25s,opacity .25s}
-.bolla.pop .chi{transform:translate(-110vw,-12vh) rotate(8deg);transition:transform 1.5s cubic-bezier(.5,-.15,.8,.7)}
+#stelle{display:flex;gap:6px}#stelle i{width:48px;height:48px;opacity:.45;filter:grayscale(1) brightness(1.6)}
+#stelle i.si{opacity:1;filter:none;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+#prato{background:#a9dd85;border-radius:24px;box-shadow:0 0 0 6px #ffd45e,0 0 0 9px #e0a21b;overflow:hidden;touch-action:none;min-height:0}
+#prato svg{width:100%;height:100%;display:block}
+#prato:focus-visible{outline:4px solid var(--ink);outline-offset:10px}
+#lei{transition:transform .15s linear}
+#lei.ferma>g,#prato .manca{animation:saltella .7s ease-in-out infinite alternate}
+#prato .manca{animation-duration:.25s;animation-iteration-count:6}
+@keyframes saltella{to{transform:translateY(-7px)}}
 #gwin{position:fixed;inset:0;z-index:3;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;background:#7a2a68d9;padding:12px}
 #gcarta{background:#fff5f9;border-radius:30px;padding:18px 22px 24px;text-align:center;width:min(480px,100%);box-shadow:0 0 0 7px #ffd45e,0 0 0 10px #e0a21b;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 #gcarta h2{margin:0 0 8px;font-size:clamp(28px,6vh,46px);line-height:1.05}
@@ -119,7 +115,7 @@ button svg{width:76%;height:76%;max-width:58px;display:block;pointer-events:none
 #gcarta .tasto svg{width:54px;height:100%;max-height:54px}
 @media(max-aspect-ratio:1/1){
 #g-vesti .corpo{grid-template:"scena" minmax(0,1fr) "armadio" auto "cose" auto/minmax(0,1fr)}
-#armadio{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(50px,9vh,84px);gap:8px}
+#armadio{grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:clamp(46px,8vh,84px);gap:8px}
 #cose{grid-template:clamp(76px,13vh,130px) clamp(76px,13vh,130px)/repeat(3,minmax(0,1fr));gap:10px}
 }
 @media(max-height:500px){
@@ -127,7 +123,7 @@ button svg{width:76%;height:76%;max-width:58px;display:block;pointer-events:none
 #porte{grid-template:minmax(0,1fr)/repeat(4,minmax(0,1fr))}
 #g-vesti .corpo{grid-template-columns:116px minmax(0,1fr) clamp(180px,34vw,300px)}#armadio{grid-template-columns:1fr 1fr}
 #gpic svg{height:32vh}#carte{gap:8px}}
-@media(prefers-reduced-motion:reduce){#carte button{transition:none}#carte .presa,#gcarta,#liberi i.si{animation:none}}
+@media(prefers-reduced-motion:reduce){#carte button{transition:none}#carte .presa,#gcarta,#stelle i.si,#lei.ferma>g,#prato .manca{animation:none}#lei{transition:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icona-192.png">
@@ -147,9 +143,9 @@ button svg{width:76%;height:76%;max-width:58px;display:block;pointer-events:none
 <div id="win" role="dialog" aria-label="Disegno completato" hidden><div id="card"><h2>Bravissima Alice!</h2><canvas id="pic" width="800" height="600"></canvas><div><button id="w-stay" aria-label="Continua a colorare"></button><button id="w-next" aria-label="Prossimo livello"></button></div></div></div>
 <div id="shot" role="dialog" aria-label="Salva il disegno" hidden><p style="margin:0">Tieni premuto sul disegno e scegli di salvare l’immagine</p><img id="shot-img" alt="Il tuo disegno"><button id="shot-ok" aria-label="Chiudi"></button></div>
 <div id="g-casa" class="gioco"><div class="barra"><h2 id="ciao"></h2><button class="tasto" id="casa-suono" aria-label="Suoni"></button></div><div id="porte"></div></div>
-<div id="g-vesti" class="gioco" hidden><div class="barra"><button class="tasto" data-casa aria-label="Torna ai giochi"></button><button class="tasto fine" id="v-foto" aria-label="Fai la foto"></button><button class="tasto" id="v-fatto" aria-label="Pronta per il ballo"></button></div><div class="corpo"><div id="armadio"></div><div id="scena"></div><div id="cose"></div></div></div>
+<div id="g-vesti" class="gioco" hidden><div class="barra"><button class="tasto" data-casa aria-label="Torna ai giochi"></button><button class="tasto fine" id="v-rifai" aria-label="Ricomincia da capo"></button><button class="tasto" id="v-foto" aria-label="Fai la foto"></button><button class="tasto" id="v-fatto" aria-label="Pronta per il ballo"></button></div><div class="corpo"><div id="armadio"></div><div id="scena"></div><div id="cose"></div></div></div>
 <div id="g-memory" class="gioco" hidden><div class="barra"><button class="tasto" data-casa aria-label="Torna ai giochi"></button><span class="fine"></span><span id="quante" style="display:flex;gap:10px"></span></div><div id="carte"></div></div>
-<div id="g-bolle" class="gioco" hidden><div id="mare"></div><div class="barra"><button class="tasto" data-casa aria-label="Torna ai giochi"></button><div id="liberi" role="img" aria-label="Pesciolini liberati"></div></div></div>
+<div id="g-sentiero" class="gioco" hidden><div class="barra"><button class="tasto" data-casa aria-label="Torna ai giochi"></button><span class="fine"></span><div id="stelle" role="img" aria-label="Stelle raccolte"></div></div><div id="prato" tabindex="0" role="application" aria-label="Il sentiero per il castello"></div></div>
 <div id="gwin" role="dialog" aria-label="Gioco completato" hidden><div id="gcarta"><h2></h2><div id="gpic"></div><div><button class="tasto" id="gw-casa" aria-label="Torna ai giochi"></button><button class="tasto" id="gw-avanti" aria-label="Gioca ancora"></button></div></div></div>
 <canvas id="conf"></canvas>
 <script>
@@ -509,10 +505,25 @@ sfondo:[
  {n:'Notte di stelle',v:'200 0 800 900',s:prato('#4b4a9c','#7e78cf',T('#fff3b8',p('M860 90A95 95 0 1 0 930 235A75 75 0 1 1 860 90Z')+[[280,140,34],[370,290,20],[260,420,26],[760,330,20],[920,430,30],[480,80,18],[720,70,22]].map(a=>star(...a)).join('')))},
  {n:'Festa',v:'200 0 800 900',s:prato('#fff0b8','#ffcf8a',L('M200 90Q400 230 600 110T1000 90')+[260,360,460,740,840,940].map((x,i)=>T(COL[i*2],p(`M${x-32} ${[122,160,152,92,102,95][i]}h64l-32 68Z`))).join('')+[[290,430],[900,440],[830,330]].map(([x,y],i)=>L(`M${x} ${y+70}Q${x+20} ${y+160} ${x} ${y+230}`)+T(['#ff7fb2','#6fc3ff','#b98af0'][i],c(x,y,55,68))).join(''))},
  {n:'Neve',v:'200 0 800 900',s:prato('#cfe4ff','#f4faff',flake(300,170,1.1)+flake(400,350,.7)+flake(270,520,.9)+flake(890,170,1)+flake(830,360,.7)+flake(930,540,1))}]};
-const ORD=['abito','capelli','testa','scarpe','magia','sfondo'],GR={abito:'Abiti',capelli:'Capelli',testa:'Corone',scarpe:'Scarpe',magia:'Magie',sfondo:'Dove andiamo'};
-const bambola=w=>{const g=k=>V[k][w[k]]||{},m=(w.magia||[]).map(i=>V.magia[i]).filter(Boolean),z=k=>m.filter(a=>a.k===k).map(a=>a.s).join(''),h=V.capelli[w.capelli]||V.capelli[0];
- return (g('sfondo').s||'')+z('dietro')+h.b+T(PELLE,mir(p('M548 640L558 800H597V640Z')+p('M556 795H597V830Q560 848 522 835Q532 805 556 795Z')))+(g('scarpe').s||'')+T(PELLE,arms)
- +(g('abito').s||T('#fff',gonna(690,120)+bodice)+T('#ffc1da',heart(600,525,.45)))+viso+z('collo')+(h.s||'')+h.f+(g('testa').s||'')+z('mano')+z('fiori')+z('amico')};
+const ORD=['tipo','abito','capelli','testa','scarpe','magia','sfondo'],GR={tipo:'Principesse',abito:'Abiti',capelli:'Capelli',testa:'Corone',scarpe:'Scarpe',magia:'Magie',sfondo:'Dove andiamo'};
+/* tipo: null = disegno bianco, ancora da colorare; tinta: colore dei capelli di quella principessa */
+V.tipo=[
+ {n:'Principessa del castello',pelle:PELLE,occhi:'#8a5230',capelli:0},
+ {n:'Principessa dei ghiacci',pelle:'#ffeae0',occhi:'#3fa9f5',capelli:1,tinta:'#f6efcf'},
+ {n:'Principessa della savana',pelle:'#9a6240',occhi:'#6b3d1c',capelli:3,tinta:'#3a2629'},
+ {n:'Principessa del deserto',pelle:'#e3ad7e',occhi:'#2f9e6b',capelli:0,tinta:'#3a2b3f'},
+ {n:'Principessa sirena',pelle:PELLE,occhi:'#19b8b0',capelli:0,tinta:'#e0392b',coda:true},
+ {n:'Principessa fata',pelle:'#ffe0cf',occhi:'#9a4fe0',capelli:2,tinta:'#b98af0',fata:true}];
+const bambola=w=>{const g=k=>V[k][w[k]]||{},m=(w.magia||[]).map(i=>V.magia[i]).filter(Boolean),z=k=>m.filter(a=>a.k===k).map(a=>a.s).join(''),
+  P=w.tipo===null?{pelle:'#fff'}:V.tipo[w.tipo]||V.tipo[0],pelle=P.pelle,nuda=w.capelli==null||!V.capelli[w.capelli],h0=V.capelli[nuda?0:w.capelli],k0=h0.f.match(/fill="(#\w+)"/)[1],
+  tinta=nuda?'#fff':w.tinta||k0,ch=x=>(x||'').replaceAll(`"${k0}"`,`"${tinta}"`),coda=P.coda&&w.scarpe==null;
+ return (g('sfondo').s||'')+z('dietro')+ch(h0.b)+(coda?T('#19b8b0',tail):T(pelle,mir(p('M548 640L558 800H597V640Z')+p('M556 795H597V830Q560 848 522 835Q532 805 556 795Z'))))+(g('scarpe').s||'')+T(pelle,arms)
+ +(g('abito').s||(P.coda?T(pelle,bodice)+T('#b98af0',bra)+(coda?'':T('#19b8b0',gonna(690,120))):T('#fff',gonna(690,120)+bodice)+T(w.tipo===null?'#fff':'#ffc1da',heart(600,525,.45))))
+ +(P.fata?T(pelle,mir(p('M492 262L432 222Q436 300 490 322Z'))):'')+viso.replaceAll(PELLE,pelle).replaceAll('#ff9dbb',w.tipo===null?'#fff':'#ff9dbb')
+ +(P.occhi?mir(`<ellipse cx="552" cy="307" rx="8" ry="9" fill="${P.occhi}" stroke="none"/>`):'')+(P.fata?mir(`<g fill="#e08a5c" stroke="none"><circle cx="566" cy="328" r="4"/><circle cx="552" cy="336" r="4"/><circle cx="572" cy="340" r="4"/></g>`):'')
+ +z('collo')+ch(h0.s)+ch(h0.f)+(g('testa').s||'')+z('mano')+z('fiori')+z('amico')};
+V.tipo.forEach((o,i)=>{o.v=o.coda?'330 90 590 810':'375 20 450 430';o.s=bambola({...o,tipo:i,testa:[0,1,2,0,5,2][i],abito:[0,1,2,0,null,4][i]})});
+let VESTITA=()=>({});
 const FIG={
  corona:['La corona','490 32 220 156',T(ORO,crown)],
  cuore:['Il cuore','-65 -56 130 104',T('#ff3d8b',heart(0,0,1))],
@@ -526,42 +537,42 @@ const FIG={
  principessa:['La principessa','425 35 350 385',T('#8a5230',p('M470 270Q440 130 600 130Q760 130 730 270Q790 420 690 430H510Q410 420 470 270Z'))+viso+T('#8a5230',fringe)+T(ORO,crown)],
  fungo:['Il funghetto','-130 -130 260 255',p('M-35 0Q-45 90 -30 115H30Q45 90 35 0Z')+T('#e8252f',p('M-120 5Q-110 -120 0 -120Q110 -120 120 5Q0 40 -120 5Z'))+c(-55,-40,20)+c(20,-75,22)+c(60,-22,18)],
  gattino:['Il gattino',V.magia[5].v,V.magia[5].s]};
-const sirena=T('#c23b2a',long)+T(PELLE,arms)+T('#19b8b0',tail)+T(PELLE,bodice)+T('#b98af0',bra)+viso+T('#c23b2a',fringe)+T(ORO,star(690,170,42));
-const PESCI=['#ff9f3d','#ff6fa8','#ffd21f','#7bd05c','#b98af0'].map(k=>sv('-94 -66 228 132',T(k,fish(0,0,1))));
 /* ---------- passaggio da un gioco all'altro ---------- */
 const CASA='<path d="M6 32L32 8l26 24" fill="#ff7fb2"/><path d="M13 28v28h38V28L32 11z" fill="#fff"/><path d="M26 56V40h12v16z" fill="#ffd45e"/>';
 const parla=t=>{if(S.mute)return;try{if(window.Album)return Album.parla(t);speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='it-IT';u.pitch=1.3;speechSynthesis.speak(u)}catch{}};
-const GIOCHI={vesti:{},memory:{},bolle:{}};
+const GIOCHI={vesti:{},memory:{},sentiero:{}};
 const vai=v=>{GIOCHI[VISTA]?.via?.();VISTA=v;act.clear();$('gwin').hidden=$('win').hidden=$('shot').hidden=$('book').hidden=true;
- for(const k of['casa','vesti','memory','bolle'])$('g-'+k).hidden=k!==v;$('app').inert=v!=='album';GIOCHI[v]?.apri()};
+ for(const k of['casa','vesti','memory','sentiero'])$('g-'+k).hidden=k!==v;$('app').inert=v!=='album';GIOCHI[v]?.apri()};
 const vinto=(titolo,vb,dis,n,icona,poi)=>{$('gcarta').firstChild.textContent=titolo;$('gpic').innerHTML=sv(vb,dis);$('gw-avanti').innerHTML=ic(icona);$('gw-avanti').onclick=()=>{$('gwin').hidden=true;ding(523,659,784);poi()};
  $('gwin').hidden=false;$('gw-avanti').focus({preventScroll:true});fanfare(n);confetti(()=>!$('gwin').hidden)};
 const FRECCIA='<path d="M8 32h44M36 14l18 18-18 18" stroke-width="9"/>';
 window.indietro=()=>{for(const k of['shot','win','book'])if(!$(k).hidden){$(k).hidden=true;return true}
  if(VISTA==='casa')return false;vai('casa');return true};
+const castello=k=>`${T('#b98af0',mir(p('M250 460L330 325L410 460Z')+p('M410 330L490 170L570 330Z')))+T('#ffc1da',mir(p('M270 460H390V800H270Z')+p('M430 330H550V800H430Z')))+T('#ff7fb2',p('M500 300L600 110L700 300Z'))+p('M520 300H680V800H520Z')+T(k,p('M540 800V710A60 60 0 0 1 660 710V800Z'))+T('#e8252f',heart(600,420,1.1))}`;
 $('ciao').textContent=`Ciao ${NOME}!`;
 $('porte').innerHTML=[
- ['album','Colora','#fff3c4','0 0 1200 900',`<g stroke-width="12"><rect x="140" y="70" width="920" height="760" rx="40"/>${T('#b98af0',mir(p('M250 460L330 325L410 460Z')+p('M410 330L490 170L570 330Z')))+T('#ffc1da',mir(p('M270 460H390V800H270Z')+p('M430 330H550V800H430Z')))+T('#ff7fb2',p('M500 300L600 110L700 300Z'))+p('M520 300H680V800H520Z')+T(ORO,p('M540 800V710A60 60 0 0 1 660 710V800Z'))+T('#e8252f',heart(600,420,1.1))}<g transform="translate(930 560) rotate(35)">${T('#4db8ff',p('M-45 -190H45V170H-45Z'))+T('#ffe0b8',p('M-45 170H45L0 260Z'))+T('#ff7fb2',p('M-45 -245H45V-190H-45Z'))}</g></g>`],
+ ['album','Colora','#fff3c4','0 0 1200 900',`<g stroke-width="12"><rect x="140" y="70" width="920" height="760" rx="40"/>${castello(ORO)}<g transform="translate(930 560) rotate(35)">${T('#4db8ff',p('M-45 -190H45V170H-45Z'))+T('#ffe0b8',p('M-45 170H45L0 260Z'))+T('#ff7fb2',p('M-45 -245H45V-190H-45Z'))}</g></g>`],
  ['vesti','Vesti la principessa','#ffd3e6','230 20 740 850',`<g stroke-width="9">${bambola({abito:0,capelli:0,testa:0,scarpe:0,magia:[0,2]})}</g>`],
  ['memory','Memory','#e3d3ff','0 0 640 440',[[40,40,-6,'cuore'],[330,30,5,'stella']].map(([x,y,r,f])=>`<g transform="translate(${x} ${y}) rotate(${r} 130 180)"><rect width="260" height="360" rx="34"/><svg x="40" y="90" width="180" height="180" viewBox="${FIG[f][1]}">${FIG[f][2]}</svg></g>`).join('')],
- ['bolle','Scoppia le bolle','#a9e6fb','0 0 640 440',[[190,230,165,0],[455,150,115,1],[480,350,75,2]].map(([x,y,r,i])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#e6f9ff" stroke="#fff" stroke-width="10"/><g transform="translate(${x-r*.08} ${y}) scale(${r/150})">${T(['#ff9f3d','#ff6fa8','#ffd21f'][i],fish(0,0,1))}</g><path d="M${x-r*.7} ${y-r*.35}Q${x-r*.55} ${y-r*.65} ${x-r*.25} ${y-r*.75}" fill="none" stroke="#fff" stroke-width="14"/>`).join('')]
+ ['sentiero','Corri al castello','#c4ecaa','0 0 640 440',`<path d="M110 390H330V250H500" fill="none" stroke-width="84"/><path d="M110 390H330V250H500" fill="none" stroke="#ffeab3" stroke-width="66"/><g transform="translate(290 0) scale(.36)">${castello(ORO)}</g><g transform="translate(-130 45) scale(.42)" stroke-width="12">${bambola({abito:2,capelli:0,testa:0,scarpe:0})}</g>`+T(ORO,star(400,375,38))]
 ].map(([k,n,b,vb,s])=>`<button id="porta-${k}" data-v="${k}" style="--b:${b}" aria-label="${n}">${sv(vb,s)}<span>${n}</span></button>`).join('');
 $('porte').onclick=e=>{const b=e.target.closest('button');if(!b)return;ding(523,659,784);vai(b.dataset.v);parla(b.getAttribute('aria-label'))};
 $('casa-suono').innerHTML=ic(ACTS.suono[1].replace('id="wave"','class="onda"'));$('casa-suono').onclick=()=>DO.suono();
 for(const b of document.querySelectorAll('[data-casa],#gw-casa')){b.innerHTML=ic(CASA);b.onclick=()=>{ding(659,523);vai('casa')}}
 /* ---------- vesti la principessa ---------- */
-{let w={capelli:0,abito:null,testa:null,scarpe:null,magia:[],sfondo:0},cat='abito';
+{let w={tipo:0,capelli:0,abito:null,testa:null,scarpe:null,magia:[],sfondo:0},cat='tipo';VESTITA=()=>w;const FOGLIO='<rect x="-20" y="-20" width="1240" height="960" stroke="none"/>',salvaV=()=>{try{localStorage.setItem('vesti',JSON.stringify(w))}catch{}};
  try{const m=JSON.parse(localStorage.getItem('vesti'));if(m&&Array.isArray(m.magia))w={...w,...m}}catch{}
  const ha=i=>cat==='magia'?w.magia.includes(i):w[cat]===i;
- const mostra=()=>{$('scena').innerHTML=sv('200 0 800 900',bambola(w),'role="img" aria-label="La principessa"');
+ const mostra=()=>{$('scena').innerHTML=sv('200 0 800 900',FOGLIO+bambola(w),'role="img" aria-label="La principessa"');
   [...$('cose').children].forEach((b,i)=>b.setAttribute('aria-pressed',ha(i)))};
  const icona=o=>sv(o.v,(o.b||'')+(o.b?viso:'')+(o.s||'')+(o.f||''));
  const apri=()=>{$('armadio').innerHTML=ORD.map(k=>`<button class="tasto" data-k="${k}" aria-label="${GR[k]}" aria-pressed="${k===cat}">${icona(V[k][0])}</button>`).join('');
   $('cose').innerHTML=V[cat].map((o,i)=>`<button data-i="${i}" aria-label="${o.n}">${icona(o)}</button>`).join('');mostra()};
  const metti=(i,solo)=>{const c0=ha(i);if(c0&&solo)return;
   if(cat==='magia'){const k=V.magia[i].k;w.magia=w.magia.filter(j=>V.magia[j].k!==k);if(!c0)w.magia.push(i)}
-  else w[cat]=c0&&cat!=='capelli'&&cat!=='sfondo'?null:i;
-  c0?ding(587,440):ding(659,784,988);try{localStorage.setItem('vesti',JSON.stringify(w))}catch{}mostra();return !c0};
+  else if(cat==='tipo'){const t=V.tipo[i];w={...w,tipo:i,capelli:t.capelli,tinta:t.tinta};ding(659,784,988);parla(t.n);salvaV();mostra();return true}
+  else{w[cat]=c0&&cat!=='capelli'&&cat!=='sfondo'?null:i;if(cat==='capelli')delete w.tinta}
+  c0?ding(587,440):ding(659,784,988);salvaV();mostra();return !c0};
  $('armadio').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.k;ding(440,587);apri()}};
  let d=null;const lascia=()=>{d?.g?.remove();d=null};
  $('cose').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||d)return;try{b.setPointerCapture(e.pointerId)}catch{}d={id:e.pointerId,b,x:e.clientX,y:e.clientY}});
@@ -572,10 +583,12 @@ for(const b of document.querySelectorAll('[data-casa],#gw-casa')){b.innerHTML=ic
   if(!g)metti(i);else if(e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom)metti(i,true);else ding(392)});
  $('cose').addEventListener('pointercancel',lascia);
  $('cose').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&e.detail===0&&!d)metti(+b.dataset.i)});
+ $('v-rifai').innerHTML=ic('<path d="M14 24A21 21 0 1 1 11 36M12 10v15h15" stroke-width="7"/>');
+ $('v-rifai').onclick=()=>{lascia();w={tipo:null,capelli:null,abito:null,testa:null,scarpe:null,magia:[],sfondo:null};cat='tipo';salvaV();ding(784,659,523);apri()};
  $('v-foto').innerHTML=ic(ACTS.salva[1]);$('v-fatto').innerHTML=ic('<path d="M10 34l15 15 29-34" stroke-width="10" stroke="#2f9e44"/>');
- $('v-foto').onclick=async()=>{const im=new Image();im.src='data:image/svg+xml,'+encodeURIComponent(sv('200 0 800 900',bambola(w),'width="1200" height="1350"'));
+ $('v-foto').onclick=async()=>{const im=new Image();im.src='data:image/svg+xml,'+encodeURIComponent(sv('200 0 800 900',FOGLIO+bambola(w),'width="1200" height="1350"'));
   try{await im.decode()}catch{return}const o=Object.assign(document.createElement('canvas'),{width:1200,height:1350});o.getContext('2d').drawImage(im,0,0,1200,1350);esporta(o,'principessa-vestita.png')};
- $('v-fatto').onclick=()=>vinto(`Bellissima, ${NOME}!`,'200 0 800 900',bambola(w),1,FRECCIA,()=>{});
+ $('v-fatto').onclick=()=>vinto(`Bellissima, ${NOME}!`,'200 0 800 900',FOGLIO+bambola(w),1,FRECCIA,()=>{});
  GIOCHI.vesti={apri,via:lascia}}
 /* ---------- memory ---------- */
 {const N=[4,6,8,12];let liv=0,su=[],prese=0,t=0,cop=[];
@@ -598,22 +611,42 @@ for(const b of document.querySelectorAll('[data-casa],#gw-casa')){b.innerHTML=ic
   else{ding(494);t=setTimeout(giu,1300)}};
  new ResizeObserver(misura).observe($('carte'));
  GIOCHI.memory={apri,via:()=>{clearTimeout(t);t=0}}}
-/* ---------- scoppia le bolle ---------- */
-{const CONTA=['uno','due','tre','quattro','cinque','sei','sette','otto','nove','dieci'],m=$('mare');let B=[],n=0,giro=0,raf=0,prima=0,partita=0;
- const fondo=()=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 560 1200 340" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" style="overflow:visible">${T('#ffeab3',sea)+T('#5cc77f',weed(130,850,.9)+weed(1080,850,1))+T('#ff8fb8',star(330,835,40))+T('#ffa8cf',at(860,830,.6,FIG.conchiglia[2]))}<g transform="translate(330 290) scale(.62)">${sirena}</g></svg>`;
- const nuova=(q,su)=>{const w=innerWidth,h=innerHeight,r=Math.max(46,Math.min(92,Math.min(w,h)*.115))*(.85+Math.random()*.3);
-  Object.assign(q,{r,x:r+Math.random()*Math.max(1,w-r*2),y:su?h*(.2+Math.random()*.8):h+r+Math.random()*h*.35,v:h*(.06+Math.random()*.045+giro*.008),f:Math.random()*6,via:false});
-  q.el.className='bolla';q.el.style.width=q.el.style.height=r*2+'px';q.el.innerHTML=`<div class="aria"></div><div class="chi">${PESCI[Math.random()*PESCI.length|0]}</div>`};
- const passo=t=>{const dt=Math.min(.05,(t-prima)/1000||0);prima=t;for(const q of B){if(!q.via){q.y-=q.v*dt;q.f+=dt;if(q.y<-q.r)nuova(q)}
-  q.el.style.transform=`translate(${q.x-q.r+Math.sin(q.f)*14}px,${q.y-q.r}px)`}raf=requestAnimationFrame(passo)};
- const via=()=>{cancelAnimationFrame(raf);raf=0;partita++;B=[]};
- const apri=()=>{via();n=0;$('liberi').innerHTML=CONTA.map((_,i)=>`<i>${PESCI[i%5]}</i>`).join('');m.innerHTML=fondo();
-  B=Array.from({length:Math.min(9,6+giro)},()=>{const q={el:document.createElement('div')};m.append(q.el);nuova(q,true);return q});prima=performance.now();raf=requestAnimationFrame(passo)};
- m.addEventListener('pointerdown',e=>{if(n>=10)return;let q=null,d0=1e9;for(const b of B){if(b.via)continue;const d=Math.hypot(e.clientX-b.x-Math.sin(b.f)*14,e.clientY-b.y)/b.r;if(d<1.3&&d<d0){d0=d;q=b}}if(!q)return;
-  q.via=true;q.el.classList.add('pop');$('liberi').children[n].classList.add('si');ding(500+n*60,900+n*60);parla(CONTA[n]);n++;const p0=partita;
-  if(n===10)setTimeout(()=>{if(p0===partita)vinto(`Bravissima ${NOME}!`,'360 60 560 850',sirena,2,FRECCIA,()=>{giro=Math.min(3,giro+1);apri()})},1500);
-  else setTimeout(()=>{if(p0===partita)nuova(q)},1600)});
- GIOCHI.bolle={apri,via}}
+/* ---------- corri al castello: segui il sentiero col dito, raccogli le stelle ---------- */
+{const LIV=[[4,3,1],[5,3,2],[6,4,3],[7,4,3]],m=$('prato');let liv=0,C=4,R=3,via=[],qui=0,coda=[],stelle=[],prese=0,t=0,fine=false,dito=null,lei=null,avviso=0;
+ try{liv=Math.min(3,Math.max(0,+localStorage.getItem('sentiero')||0))}catch{}
+ const X=i=>50+i%C*100,Y=i=>50+(i/C|0)*100,caso=n=>Math.random()*n|0;
+ const crea=()=>{const n=C*R;via=Array.from({length:n},()=>[]);const visti=new Set([0]),pila=[0];
+  while(pila.length){const a=pila.at(-1),x=a%C,v=[x>0&&a-1,x<C-1&&a+1,a>=C&&a-C,a<n-C&&a+C].filter(b=>b!==false&&!visti.has(b));
+   if(!v.length||(a===n-1)){pila.pop();continue}const b=v[caso(v.length)];via[a].push(b);via[b].push(a);visti.add(b);pila.push(b)}};
+ const strada=(a,b)=>{const da={[a]:a},q=[a];for(const c of q){if(c===b)break;for(const d of via[c])if(!(d in da)){da[d]=c;q.push(d)}}const o=[];for(let c=b;c!==a;c=da[c])o.unshift(c);return o};
+ const conta=()=>{$('stelle').innerHTML=stelle.map((_,i)=>`<i class="${i<prese?'si':''}">${sv('-68 -68 136 136',T(ORO,star(0,4,62)))}</i>`).join('');$('stelle').setAttribute('aria-label',`Stelle raccolte: ${prese} di ${stelle.length}`)};
+ const metti=()=>{lei.style.transform=`translate(${X(qui)}px,${Y(qui)}px)`};
+ const ferma=()=>{clearTimeout(t);t=0;coda=[];dito=null;fine=true};
+ const apri=()=>{ferma();fine=false;const[a,b,k]=LIV[liv];[C,R]=m.clientWidth>=m.clientHeight?[a,b]:[b,a];crea();qui=0;prese=0;
+  const n=C*R,tutte=[...Array(n).keys()].filter(i=>i&&i!==n-1).map(i=>[via[i].length>1,Math.random(),i]).sort((p,q)=>p[0]-q[0]||p[1]-q[1]).map(p=>p[2]);stelle=tutte.slice(0,k);
+  const d=via.flatMap((v,i)=>v.filter(j=>j>i).map(j=>`M${X(i)} ${Y(i)}L${X(j)} ${Y(j)}`)).join(''),veste=VESTITA(),w=veste.tipo==null&&veste.abito==null?{abito:0,capelli:0,testa:0,scarpe:0}:{...veste,sfondo:null};
+  let verde='';for(let y=1;y<R;y++)for(let x=1;x<C;x++)verde+=(x+y)%2?at(x*100,y*100-4,.19,T(['#ff9dc6','#ffd45e','#c9a2f5'][(x*2+y)%3],flower(0,0,1))):at(x*100,y*100,.2,T('#5fb548',cloud(0,0,.9)));
+  m.innerHTML=`<svg viewBox="-6 -30 ${C*100+12} ${R*100+40}" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="${d}" fill="none" stroke="#6fae4f" stroke-width="52"/><path d="${d}" fill="none" stroke="#ffeab3" stroke-width="44"/>${verde}<g id="arrivo" transform="translate(${X(n-1)-84} ${Y(n-1)-94}) scale(.14)" stroke-width="14"></g>${stelle.map(i=>`<g id="stella${i}" stroke-width="3">${T(ORO,star(X(i),Y(i)+2,20))}</g>`).join('')}<g id="lei" class="ferma"><g><g transform="translate(-69 -79) scale(.115)" stroke-width="13">${bambola(w)}</g></g></g></svg>`;
+  lei=$('lei');porta();metti();conta()};
+ const porta=()=>{$('arrivo').innerHTML=castello(prese===stelle.length?ORO:'#b5754a')};
+ const passo=()=>{t=0;if(!coda.length)return;qui=coda.shift();metti();const s=$('stella'+qui);
+  if(s){s.remove();prese++;conta();ding(784,988,1319);parla(prese===stelle.length?'Il castello è aperto!':'Una stella!');porta()}else ding(440+qui%C*40+(qui/C|0)*30);
+  if(qui===C*R-1){coda=[];if(prese===stelle.length){fine=true;const g=lei,w=VESTITA();t=setTimeout(()=>{if(VISTA!=='sentiero'||lei!==g)return;
+    vinto(`Evviva ${NOME}!`,'200 0 800 900',bambola(w.tipo==null&&w.abito==null?{abito:0,capelli:0,testa:0,scarpe:0,sfondo:0}:{...w,sfondo:0}),2,FRECCIA,()=>{liv=Math.min(3,liv+1);try{localStorage.setItem('sentiero',liv)}catch{}apri()})},600);return}
+   if(Date.now()-avviso>2500){avviso=Date.now();ding(392,330);parla('Prima raccogli le stelle!');for(const i of stelle){const e=$('stella'+i);if(e){e.classList.remove('manca');void e.getBoundingClientRect();e.classList.add('manca')}}}}
+  t=setTimeout(passo,150)};
+ /* accetta solo caselle vicine lungo il sentiero, oppure in linea retta se si tocca */
+ const verso=(i,tocco)=>{if(fine)return;const a=coda.at(-1)??qui,o=strada(a,i);if(!o.length)return;
+  const dritta=o.every((b,k)=>b-(k?o[k-1]:a)===o[0]-a);if(o.length>2&&!(tocco&&dritta))return;
+  lei.classList.remove('ferma');coda.push(...o);if(!t)passo()};
+ const punto=e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.firstChild.getScreenCTM().inverse());return[q.x/100,q.y/100]};
+ const casella=(x,y)=>x>=0&&y>=0&&x<C&&y<R?(y|0)*C+(x|0):-1;
+ m.addEventListener('pointerdown',e=>{if(dito||fine)return;try{m.setPointerCapture(e.pointerId)}catch{}const[x,y]=punto(e);dito={id:e.pointerId,x,y};const i=casella(x,y);if(i>=0)verso(i,true)});
+ m.addEventListener('pointermove',e=>{if(!dito||dito.id!==e.pointerId)return;const[x,y]=punto(e),n=Math.ceil(Math.hypot(x-dito.x,y-dito.y)/.2)||1;
+  for(let k=1;k<=n;k++){const a=dito.x+(x-dito.x)*k/n,b=dito.y+(y-dito.y)*k/n,i=casella(a,b);if(i>=0&&Math.hypot(a%1-.5,b%1-.5)<.42)verso(i)}dito.x=x;dito.y=y});
+ for(const k of['pointerup','pointercancel'])m.addEventListener(k,e=>{if(dito?.id===e.pointerId)dito=null});
+ m.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-C,ArrowDown:C}[e.key];if(!d)return;e.preventDefault();const a=coda.at(-1)??qui;if(via[a].includes(a+d))verso(a+d)});
+ GIOCHI.sentiero={apri,via:ferma}}
 vai('casa');
 ui();fit();open(first);
 }

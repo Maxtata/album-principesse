@@ -25,7 +25,12 @@ jobs:
     needs: costruisci
     strategy:
       fail-fast: false
-      matrix: {parte: [giochi, album]}
+      matrix:
+        include:
+          - {parte: giochi, android: 34}
+          - {parte: album, android: 34}
+          - {parte: icona, android: 34}
+          - {parte: icona, android: 30}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -34,7 +39,8 @@ jobs:
         with: {name: apk}
       - run: sudo chmod 666 /dev/kvm
       - run: python3 -c 'import PIL' || pip install --break-system-packages pillow
-      - run: android/prova.sh "$PWD/principesse.apk" "$PWD/schermate" ${{ matrix.parte }}
+      - run: curl -fsSL -o vecchia.apk "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/principesse.apk"
+      - run: android/prova.sh "$PWD/principesse.apk" "$PWD/schermate" ${{ matrix.parte }} ${{ matrix.android }} "$PWD/vecchia.apk"
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: "schermate-${{ matrix.parte }}", path: schermate}
+        with: {name: "schermate-${{ matrix.parte }}-${{ matrix.android }}", path: schermate}

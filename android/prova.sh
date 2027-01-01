@@ -1,10 +1,10 @@
 #!/bin/bash
 # Prova l'app in un tablet simulato in modalita' aereo e scatta le schermate.
 set -euxo pipefail
-# PARTE: giochi oppure album (si provano in parallelo su due tablet simulati)
+# PARTE: giochi, album o icona (si provano in parallelo su due tablet simulati)
 APK=$1; OUT=$2; PARTE=$3; mkdir -p "$OUT"
 export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
-S="$ANDROID_HOME/cmdline-tools/latest/bin"; IMG="system-images;android-34;google_apis;x86_64"
+S="$ANDROID_HOME/cmdline-tools/latest/bin"; IMG="system-images;android-${4:-34};google_apis;x86_64"
 "$S/sdkmanager" --install "$IMG" emulator platform-tools >/dev/null
 echo no | "$S/avdmanager" create avd -n t -k "$IMG" -d pixel_c --force
 "$ANDROID_HOME/emulator/emulator" -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 >"$OUT/emulatore.log" 2>&1 &
@@ -13,7 +13,7 @@ A="$ANDROID_HOME/platform-tools/adb"
 timeout 240 "$A" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
 "$A" shell cmd connectivity airplane-mode enable
 "$A" shell settings put secure immersive_mode_confirmations confirmed
-"$A" install "$APK"
+[ "$PARTE" = icona ] || "$A" install "$APK"
 # tocca il pulsante della pagina con quel nome; riprova finche' la pagina non ha pronto l'elenco dei pulsanti
 tocca() {
   local B="" a b c d i
@@ -31,13 +31,24 @@ tocca() {
 controlla() { "$A" logcat -d >"$OUT/log.txt"; ! grep -E 'FATAL EXCEPTION|chromium.*Uncaught' "$OUT/log.txt"; }
 foto() { "$A" exec-out screencap -p >"$OUT/$1.png"; }
 "$A" logcat -c
+if [ "$PARTE" = icona ]; then
+# elenco delle app con la versione gia' pubblicata, poi con quella nuova installata sopra
+elenco() { "$A" shell input keyevent 3; sleep 4; "$A" shell input swipe $((W/2)) $((H*9/10)) $((W/2)) $((H/10)) 250; sleep 5; foto "$1"; "$A" shell uiautomator dump /sdcard/u.xml; "$A" shell cat /sdcard/u.xml >"$OUT/$1.xml"; grep -q 'text="Principesse"' "$OUT/$1.xml"; }
+D=$("$A" shell dumpsys window displays | grep -oE 'cur=[0-9]+x[0-9]+' | head -1 | cut -d= -f2); W=${D%x*}; H=${D#*x}
+"$A" install "$5"; sleep 5; elenco icona-vecchia || true
+"$A" install -r "$APK"; sleep 5; elenco icona-nuova
+"$A" shell am start -W -n it.album.principesse/.MainActivity; tocca "Vesti la principessa"; foto dopo-aggiornamento
+controlla; exit
+fi
 "$A" shell am start -W -n it.album.principesse/.MainActivity
 if [ "$PARTE" = giochi ]; then
-tocca "Vesti la principessa"; tocca "Abito arcobaleno"; foto 5-vesti
+D=$("$A" shell dumpsys window displays | grep -oE 'cur=[0-9]+x[0-9]+' | head -1 | cut -d= -f2); W=${D%x*}; H=${D#*x}
+tocca "Vesti la principessa"; tocca "Principessa fata"; tocca "Abiti"; tocca "Abito arcobaleno"; foto 5-vesti; tocca "Ricomincia da capo"; foto 5-vesti-bianca
 "$A" shell input keyevent 4; sleep 2
 tocca "Memory"; tocca "Carta coperta"; foto 6-memory
 "$A" shell input keyevent 4; sleep 2
-tocca "Scoppia le bolle"; foto 7-bolle
+tocca "Corri al castello"; foto 7-castello
+"$A" shell input swipe $((W*25/100)) $((H*25/100)) $((W*25/100)) $((H*75/100)) 1500; sleep 2; foto 7-castello-dopo
 "$A" shell input keyevent 4; sleep 2; foto 8-ritorno
 tocca "Colora"
 controlla; exit
