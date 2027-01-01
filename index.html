@@ -18,7 +18,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);m
 #cols{grid-area:cols;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;justify-items:center}
 #tools{grid-area:tools;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
 #paper{position:absolute;background:#fff;border-radius:18px;box-shadow:0 0 0 7px #ffd45e,0 0 0 10px #e0a21b,0 14px 0 6px #d95a8b;overflow:hidden;cursor:crosshair;touch-action:none}
-#paper canvas{position:absolute;inset:0;width:100%;height:100%}
+#paper canvas{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%}
 #line{pointer-events:none}
 button{font:inherit;color:inherit;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
@@ -40,7 +40,7 @@ button svg{width:76%;height:76%;max-width:58px;display:block;pointer-events:none
 @media(min-aspect-ratio:1/1) and (max-height:500px){
 #app{gap:8px 14px;padding-block:6px}#tools{grid-template-columns:repeat(2,58px);gap:9px}#act button{height:44px}#cols{gap:7px}
 #opt{min-height:44px}#opt button{height:40px}}
-#book{position:fixed;inset:0;background:#7a2a68;padding:20px 16px;overflow:auto;touch-action:pan-y;z-index:2;display:grid}
+#book{position:fixed;top:0;right:0;bottom:0;left:0;background:#7a2a68;padding:20px 16px;overflow:auto;touch-action:pan-y;z-index:2;display:grid}
 #pages{width:100%;max-width:1100px;margin:auto;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(150px,42vw),1fr))}
 @media(min-width:900px){#pages{grid-template-columns:repeat(4,1fr)}}
 #pages button{background:#fff;border-radius:18px;padding:8px 8px 6px;box-shadow:0 6px 0 #4b1340}
@@ -51,21 +51,21 @@ button svg{width:76%;height:76%;max-width:58px;display:block;pointer-events:none
 #prog{position:absolute;height:22px;border-radius:11px;background:#fff5f9;box-shadow:0 3px 0 #d95a8b}
 #prog div{height:100%;width:0;min-width:22px;border-radius:11px;background:#ffd45e;border:3px solid #fff5f9;transition:width .5s}
 #prog svg{position:absolute;right:-8px;top:-13px;width:44px;height:44px}
-#win{position:fixed;inset:0;z-index:3;display:grid;place-items:center;background:#7a2a68d9;padding:12px}
+#win{position:fixed;top:0;right:0;bottom:0;left:0;z-index:3;display:grid;place-items:center;background:#7a2a68d9;padding:12px}
 #card{background:#fff5f9;border-radius:30px;padding:14px 18px 20px;text-align:center;width:min(560px,100%,105vh);box-shadow:0 0 0 7px #ffd45e,0 0 0 10px #e0a21b;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 #card h2{margin:0 0 8px;font-size:clamp(28px,6vh,46px);line-height:1.05}
 #card canvas{width:min(100%,64vh);border-radius:16px;display:block;margin:auto;background:#fff}
 #card div{display:flex;gap:16px;justify-content:center;margin-top:14px}
 #card button{width:84px;height:clamp(52px,12vh,76px);border-radius:22px;background:#fff;box-shadow:0 5px 0 #d95a8b;display:grid;place-items:center}
 #card #w-next{width:150px;background:#ffd45e;box-shadow:0 5px 0 #b97b00}
-#conf{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+#conf{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;z-index:4;pointer-events:none}
 @keyframes pop{from{transform:scale(.4)}}
 @media(prefers-reduced-motion:reduce){#card{animation:none}#prog div{transition:none}}
-#shot{position:fixed;inset:0;z-index:3;background:#7a2a68;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;justify-items:center;padding:16px;color:#fff;text-align:center}
+#shot{position:fixed;top:0;right:0;bottom:0;left:0;z-index:3;background:#7a2a68;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;justify-items:center;padding:16px;color:#fff;text-align:center}
 #shot img{max-width:100%;max-height:100%;border-radius:16px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;touch-action:auto}
 #shot button{width:120px;height:58px;border-radius:20px;background:#ffd45e;display:grid;place-items:center}
 /* ---------- schermata iniziale e giochi ---------- */
-.gioco{position:fixed;inset:0;z-index:2;background:#f884b0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;padding:12px 16px 18px}
+.gioco{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2;background:#f884b0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;padding:12px 16px 18px}
 .gioco svg{width:100%;height:100%;max-width:none;display:block;pointer-events:none}
 .barra{display:flex;gap:10px;align-items:center;min-height:54px}
 .tasto{flex:none;width:66px;height:54px;border-radius:18px;background:#fff5f9;box-shadow:0 5px 0 #d95a8b;display:grid;place-items:center;padding:5px}
@@ -90,7 +90,7 @@ button svg{width:76%;height:76%;max-width:58px;display:block;pointer-events:none
 #carte{display:grid;gap:14px;place-content:center;perspective:1200px}
 #carte button{position:relative;background:none;transform-style:preserve-3d;transition:transform .4s}
 #carte button.su{transform:rotateY(180deg)}
-#carte button>span{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:block}
+#carte button>span{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:block}
 #carte .dorso{background:#8f3f9c;box-shadow:inset 0 0 0 7px #ffd45e,0 6px 0 #d95a8b;padding:20%}
 #carte .faccia{background:#fff;box-shadow:inset 0 0 0 7px #ffc1da,0 6px 0 #d95a8b;padding:13%;transform:rotateY(180deg)}
 #carte .presa .faccia{background:#fff6cf;box-shadow:inset 0 0 0 7px #4fbf3a,0 6px 0 #d95a8b}
@@ -105,7 +105,7 @@ button svg{width:76%;height:76%;max-width:58px;display:block;pointer-events:none
 #lei.ferma>g,#prato .manca{animation:saltella .7s ease-in-out infinite alternate}
 #prato .manca{animation-duration:.25s;animation-iteration-count:6}
 @keyframes saltella{to{transform:translateY(-7px)}}
-#gwin{position:fixed;inset:0;z-index:3;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;background:#7a2a68d9;padding:12px}
+#gwin{position:fixed;top:0;right:0;bottom:0;left:0;z-index:3;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;background:#7a2a68d9;padding:12px}
 #gcarta{background:#fff5f9;border-radius:30px;padding:18px 22px 24px;text-align:center;width:min(480px,100%);box-shadow:0 0 0 7px #ffd45e,0 0 0 10px #e0a21b;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 #gcarta h2{margin:0 0 8px;font-size:clamp(28px,6vh,46px);line-height:1.05}
 #gpic svg{width:100%;height:min(46vh,360px);display:block}
@@ -124,6 +124,7 @@ button svg{width:76%;height:76%;max-width:58px;display:block;pointer-events:none
 #g-vesti .corpo{grid-template-columns:116px minmax(0,1fr) clamp(180px,34vw,300px)}#armadio{grid-template-columns:1fr 1fr}
 #gpic svg{height:32vh}#carte{gap:8px}}
 @media(prefers-reduced-motion:reduce){#carte button{transition:none}#carte .presa,#gcarta,#stelle i.si,#lei.ferma>g,#prato .manca{animation:none}#lei{transition:none}}
+@supports not (aspect-ratio:1){#tools button{height:clamp(50px,11vh,84px)}#cols button{height:clamp(40px,8vh,58px)}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icona-192.png">
@@ -149,6 +150,9 @@ button svg{width:76%;height:76%;max-width:58px;display:block;pointer-events:none
 <div id="gwin" role="dialog" aria-label="Gioco completato" hidden><div id="gcarta"><h2></h2><div id="gpic"></div><div><button class="tasto" id="gw-casa" aria-label="Torna ai giochi"></button><button class="tasto" id="gw-avanti" aria-label="Gioca ancora"></button></div></div></div>
 <canvas id="conf"></canvas>
 <script>
+/* funzioni che mancano nei tablet col componente web non aggiornato */
+if(!Array.prototype.at)Object.defineProperty(Array.prototype,'at',{value(i){return this[i<0?this.length+i:i]}});
+if(!String.prototype.replaceAll)String.prototype.replaceAll=function(a,b){return this.split(a).join(b)};
 {
 const NOME='Alice';let VISTA='casa';
 const W=1200,H=900,INK='#4a1942',$=i=>document.getElementById(i);
@@ -300,9 +304,9 @@ const keep=()=>{const id=S.page;const m=canvas();m.getContext('2d').drawImage(pa
 const saved=async id=>{if(MEM[id])return MEM[id];const b=await load(id);if(!b)return null;try{const im=await createImageBitmap(b);const m=canvas();m.getContext('2d').drawImage(im,0,0);im.close();return m}catch{return null}};
 /* ---------- suoni ---------- */
 let ac;
-const ding=(...f)=>{if(S.mute)return;try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume();f.forEach((h,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='triangle';o.frequency.value=h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.32)})}catch{}};
+const ding=(...f)=>{if(S.mute)return;try{if(ac==null)ac=new(window.AudioContext||webkitAudioContext)();ac.resume();f.forEach((h,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='triangle';o.frequency.value=h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.32)})}catch{}};
 const TUNES=[[[523,0],[659,.13],[784,.26],[1047,.39],[784,.6],[1047,.73]],[[392,0],[523,.15],[523,.3],[659,.45],[784,.6],[659,.78],[1047,.93]],[[587,0],[740,.12],[880,.24],[1175,.36],[988,.56],[1175,.72]],[[440,0],[554,.14],[659,.28],[880,.42],[831,.6],[880,.76]]];
-const fanfare=n=>{if(S.mute)return;try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume();const t0=ac.currentTime+.05,T=TUNES[n%TUNES.length],end=T.at(-1);
+const fanfare=n=>{if(S.mute)return;try{if(ac==null)ac=new(window.AudioContext||webkitAudioContext)();ac.resume();const t0=ac.currentTime+.05,T=TUNES[n%TUNES.length],end=T.at(-1);
  const note=(f,t,l,v,y)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=y;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+l+.05)};
  for(const[f,t]of T){note(f,t0+t,.35,.13,'triangle');note(f*2,t0+t,.25,.04,'sine')}
  for(const k of[.5,.63,.75,1])note(end[0]*k,t0+end[1],1.5,.07,'triangle');

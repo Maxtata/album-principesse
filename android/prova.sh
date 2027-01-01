@@ -24,7 +24,7 @@ tocca() {
     [ -z "$B" ] || break
     sleep 2
   done
-  [ -n "$B" ] || { foto errore; echo "Pulsante non trovato: $1"; exit 1; }
+  [ -n "$B" ] || { foto errore; echo "Pulsante non trovato: $1"; "$A" logcat -d >"$OUT/log.txt"; grep chromium "$OUT/log.txt" | tail -20; exit 1; }
   read -r a b c d <<<"$B"
   "$A" shell input tap $(((a+c)/2)) $(((b+d)/2)); sleep 3
 }
@@ -48,7 +48,7 @@ tocca "Vesti la principessa"; tocca "Principessa fata"; tocca "Abiti"; tocca "Ab
 tocca "Memory"; tocca "Carta coperta"; foto 6-memory
 "$A" shell input keyevent 4; sleep 2
 tocca "Corri al castello"; foto 7-castello
-"$A" shell input swipe $((W*25/100)) $((H*25/100)) $((W*25/100)) $((H*75/100)) 1500; sleep 2; foto 7-castello-dopo
+"$A" shell input swipe $((W*25/100)) $((H*25/100)) $((W*25/100)) $((H*75/100)) 1500; "$A" shell input swipe $((W*25/100)) $((H*30/100)) $((W*42/100)) $((H*30/100)) 1500; sleep 2; foto 7-castello-dopo
 "$A" shell input keyevent 4; sleep 2; foto 8-ritorno
 tocca "Colora"
 controlla; exit
